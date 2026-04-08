@@ -1,0 +1,49 @@
+﻿@model Lab1.Models.CalculatorModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Калькулятор (ЛР №1)</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.LabelFor(m => m.FirstOperand)
+    @Html.TextBoxFor(m => m.FirstOperand, new { @class = "textBoxStyle" })
+    @Html.ValidationMessageFor(m => m.FirstOperand)
+    <br />
+    <br />
+
+    @Html.LabelFor(m => m.SecondOperand)
+    @Html.TextBoxFor(m => m.SecondOperand)
+    @Html.ValidationMessageFor(m => m.SecondOperand)
+    <br />
+    <br />
+
+    @Html.LabelFor(m => m.Operation)
+    @Html.DropDownListFor(m => m.Operation, (SelectList)ViewBag.Operations)
+    <br />
+    <br />
+
+    @Html.LabelFor(m => m.Result, "Результат")
+    @Html.TextBoxFor(m => m.Result, new { @readonly = true })
+    <br />
+    <br />
+
+    <input type="submit" name="btn" value="Вычислить" class="btn btn-primary" />
+    <input type="submit" name="btn" value="Очистить" class="btn btn-danger" />
+}
+
+@if (ViewBag.ExpectedResult != null)
+{
+    if (Model.Result == (float)ViewBag.ExpectedResult)
+    {
+        <p style="color: green; font-weight: bold;">Результат совпадает с ожидаемым (42)!</p>
+    }
+    else
+    {
+        <p style="color: red;">Результат НЕ совпадает с ожидаемым.</p>
+    }
+}
+
+<br />
+@Html.ActionLink("Перейти к результату (cookie)", "Result", "Calculator")
